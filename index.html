@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>IELTS Reading: The Power of Persuasion | Nguyễn Văn Thắng</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        :root {
+            --bg-body: #f0f4fa;
+            --text-primary: #1a2c3e;
+            --accent: #2c6e5c;
+            --accent-light: #e0f0ea;
+            --border-light: #e9edf2;
+            --quiz-bg: #ffffff;
+            --card-shadow: 0 8px 20px rgba(0,0,0,0.04);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #eef2f9;
+            height: 100vh;
+            overflow: hidden;
+            font-size: 0.8rem;
+            color: #1e2f3c;
+        }
+        .dashboard {
+            display: flex;
+            height: 100%;
+            width: 100%;
+        }
+        .reading-section {
+            width: 50%;
+            background: #fff;
+            overflow-y: auto;
+            padding: 1.6rem 1.8rem;
+            border-right: 1px solid var(--border-light);
+            box-shadow: 2px 0 12px rgba(0,0,0,0.02);
+        }
+        .quiz-section {
+            width: 50%;
+            background: #f8fafd;
+            overflow-y: auto;
+            padding: 1.6rem 1.5rem;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e9ecef;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #b9c4cf;
+            border-radius: 10px;
+        }
+        h1 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #1f3b4c, #2c5a6e);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.2rem;
+            letter-spacing: -0.2px;
+        }
+        .brand-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #f1f5f9;
+            padding: 5px 14px;
+            border-radius: 60px;
+            font-weight: 500;
+            font-size: 0.7rem;
+            color: #1e5f7a;
+            text-decoration: none;
+            transition: 0.2s;
+            margin-bottom: 0.5rem;
+        }
+        .brand-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin: 0.3rem 0 0.8rem;
+        }
+        .badge-passage {
+            background: #eef2fa;
+            padding: 5px 12px;
+            border-radius: 60px;
+            font-size: 0.65rem;
+            font-weight: 500;
+            color: #2c5a6e;
+        }
+        p, .passage-text p {
+            font-family: 'Merriweather', serif;
+            font-size: 0.75rem;
+            line-height: 1.65;
+            margin-bottom: 0.9rem;
+            text-align: justify;
+        }
+        .quiz-card {
+            background: var(--quiz-bg);
+            border-radius: 22px;
+            margin-bottom: 24px;
+            padding: 1.1rem 1.3rem;
+            box-shadow: var(--card-shadow);
+            border: 1px solid #eef2f8;
+        }
+        .section-title {
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 0.8rem;
+            color: #1f3e48;
+            border-left: 4px solid var(--accent);
+            padding-left: 10px;
+        }
+        .mc-option, .yn-radio-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 6px;
+            margin-bottom: 8px;
+        }
+        .mc-option label, .yn-radio-group label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #f1f5f9;
+            padding: 4px 14px;
+            border-radius: 32px;
+            font-size: 0.7rem;
+            cursor: pointer;
+            border: 1px solid #e2e8f0;
+            transition: 0.1s;
+        }
+        .mc-option input, .yn-radio-group input {
+            margin: 0;
+            accent-color: var(--accent);
+        }
+        .question-block {
+            margin-bottom: 20px;
+            border-bottom: 1px dashed #e2e8f0;
+            padding-bottom: 12px;
+        }
+        .question-text {
+            font-weight: 700;
+            font-size: 0.75rem;
+            margin-bottom: 8px;
+            color: #1e3a45;
+        }
+        .btn-submit {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 44px;
+            font-weight: 700;
+            font-size: 0.75rem;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.2s;
+            margin-top: 12px;
+            box-shadow: 0 2px 6px rgba(44,156,110,0.2);
+        }
+        .btn-submit:hover {
+            background: #1e5a48;
+            transform: scale(0.98);
+        }
+        .score-area {
+            background: linear-gradient(105deg, #1f3e48, #17323b);
+            border-radius: 40px;
+            padding: 10px 18px;
+            margin-bottom: 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+        .reset-quiz {
+            background: rgba(255,255,245,0.2);
+            border: none;
+            color: white;
+            border-radius: 40px;
+            padding: 5px 14px;
+            cursor: pointer;
+            font-size: 0.7rem;
+            transition: 0.2s;
+        }
+        .reset-quiz:hover {
+            background: rgba(255,255,245,0.35);
+        }
+        .explanation-box {
+            background: #eef2f9;
+            border-radius: 16px;
+            padding: 10px 14px;
+            font-size: 0.7rem;
+            margin-top: 10px;
+            border-left: 4px solid var(--accent);
+            display: none;
+            line-height: 1.45;
+        }
+        .explanation-box.show {
+            display: block;
+        }
+        .instruction-text {
+            background: #f0f4fa;
+            padding: 10px;
+            border-radius: 18px;
+            margin-bottom: 14px;
+            font-size: 0.7rem;
+            line-height: 1.4;
+        }
+        .summary-paragraph {
+            font-size: 0.75rem;
+            line-height: 1.7;
+            margin: 16px 0;
+            background: #fffef7;
+            padding: 12px 16px;
+            border-radius: 20px;
+            border: 1px solid #e9e5d8;
+        }
+        .blank-with-number {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #f5f7fb;
+            border-radius: 40px;
+            padding: 2px 10px 2px 6px;
+            margin: 0 4px;
+            border: 1px solid #dce3ec;
+        }
+        .blank-number {
+            font-weight: 800;
+            background: #e0e7ef;
+            border-radius: 30px;
+            padding: 2px 8px;
+            font-size: 0.65rem;
+            color: #1e4a5f;
+        }
+        .blank-select {
+            border: none;
+            background: transparent;
+            font-weight: 600;
+            font-size: 0.7rem;
+            padding: 4px 2px;
+            cursor: pointer;
+            color: #2c6e5c;
+        }
+        .blank-select:focus {
+            outline: none;
+        }
+        .options-panel {
+            background: #f3f6fc;
+            border-radius: 24px;
+            padding: 12px 16px;
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            border: 1px solid #e2edf2;
+        }
+        .option-badge {
+            background: white;
+            border-radius: 32px;
+            padding: 4px 12px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+            border: 1px solid #cbdbe0;
+        }
+        .word-detail {
+            background: #fff2df;
+            border-radius: 12px;
+            padding: 6px 10px;
+            margin-top: 6px;
+            font-size: 0.65rem;
+        }
+        @media (max-width: 950px) {
+            body { overflow: auto; height: auto; }
+            .dashboard { flex-direction: column; }
+            .reading-section, .quiz-section { width: 100%; height: auto; border-right: none; }
+        }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <!-- LEFT: READING PASSAGE -->
+    <div class="reading-section">
+        <div>
+            <h1>📖 The power of persuasion</h1>
+            <div class="brand-group">
+                <a href="https://www.facebook.com/nvtielts/" class="brand-link" target="_blank"><i class="fab fa-facebook"></i> Nguyễn Văn Thắng - Academic Reading</a>
+                <span class="badge-passage"><i class="fas fa-book-open"></i> Test 24 • Passage 3</span>
+            </div>
+            <p style="font-style:italic; font-size:0.7rem;">A New Zealand restaurateur assesses some recent research from the USA</p>
+        </div>
+        
+        <p>Some scientists peer at things through high-powered telescopes; others tempt rats through mazes, or mix bubbling fluids in glass beakers. Then there is Robert Cialdini, whose unorthodox research involves such mundane items as towels and chocolates. Nonetheless, Cialdini believes he is discovering important insights into how society works, because he is conducting research into why some people are more persuasive than others.</p>
+
+        <p>Cialdini hopes that, by applying a little science, we should all be able to get our own way more often. This is in part a personal quest with its origins in his own experience: Cialdini claims that for his whole life he has been easy prey for salespeople and fundraisers who have managed to persuade him to buy things he did not want or give to charities he had never heard of. Experiments on the psychology of persuasion were telling only a part of the story, Cialdini began to probe influence in the real world, enrolling in sales-training programmes. In this way, he believes he learned first-hand a great deal about how to sell automobiles from a car lot, insurance from an office, and even encyclopaedias door to door. Most recently his research has involved the now famous experiments with towels. Many hotels leave a little card in each bathroom asking guests to reuse towels and thus conserve water and reduce pollution. Cialdini and his colleagues wanted to test the relative effectiveness of different text on those cards. Could hotels best motivate their guests to co-operate simply because it would help save the planet, or were other factors more compelling?</p>
+
+        <p>To test this, the researchers redesigned the cards, replacing the environmental message with the simple (and truthful) statement that the majority of guests at the hotel had reused their towel at least once. Those guests who received this message were found to be 26% more likely to reuse their towel than those given the original message, and 74% more likely than those receiving no message at all.</p>
+
+        <p>This was just one study that has enabled Cialdini to identify his Six Principles of Persuasion. The phenomenon revealed by the towel experiment he calls "social proof": the idea that our decisions are influenced by what other people like us are doing. More perniciously, social proof is the force underpinning some people's anxiety not to be left behind by their neighbours, thus the desire for a bigger house or a faster car. A further principle, which he names "reciprocity", was tested in a restaurant by measuring how patrons would respond to after-dinner chocolates. When the chocolates were dropped individually in front of each diner, tips went up 14%. This is reciprocity in action: we want to return favours done to us, often without bothering to accurately calculate whether what we are giving is proportionate to what we have received.</p>
+
+        <p>Cialdini's research has established four more such principles. 'Scarcity' is the idea that people want more of things they can have less of, a notion that advertisers ruthlessly exploit – "limit of four per customer". Parents can also make use of scarcity by telling their little ones that this is a very unusual chance so they should seize it immediately. The principle of 'authority' states that we trust people who know what they are talking about. Cialdini maintains that many professionals don't display their credentials, fearing it is boastful or arrogant to publicise their expertise. The principle he labels 'consistency' suggests that we want to act in ways that are consistent with undertakings we have already made. For example, if you are soliciting charitable donations, first ask colleagues if they think they will sponsor you. Later, return with a sponsorship form to those who said yes and remind them of their earlier undertaking. The final principle is 'likeness': we are more easily persuaded by those who seem similar to ourselves. In one study, people were sent survey forms and asked to return them to a named researcher. When the researcher falsely identified herself (e.g. 'Cynthia Johnson' is sent a survey by 'Cindy Johansen'), surveys were twice as likely to be completed.</p>
+
+        <p>Many of Cialdini's claims about persuasion are just that – highly persuasive and I can readily see evidence for some of them in my own workplace. But Cialdini's experiments were conducted in the United States and I wonder how well all of his findings can be applied here in New Zealand or elsewhere around the world. For instance, I do understand the general principle of 'reciprocity' but cannot imagine New Zealand waiting staff using his cynical chocolate trick in their restaurants because the culture of tipping in this country is so different. But it is true that the way to a diner's heart is to give them something they are not expecting in the way of service and in this country reciprocation would more likely take the form of a return visit to the restaurant and not a tip. It may be that age is also a factor and that different generations would react differently to, say, the 'consistency' principle. I suspect that younger people in this country would respond quite positively to this sort of approach, whereas their parents might be put off by any hint of a hard sell. Perhaps in the end we must accept that some of us are simply born with more persuasion skills than others and that we have less control over such matters than Cialdini might like to think.</p>
+        
+        <div style="font-size:0.65rem; color:#6c7a86; margin-top:12px;"></div>
+    </div>
+
+    <!-- RIGHT: QUIZ SECTION -->
+    <div class="quiz-section">
+        <div class="score-area">
+            <span><i class="fas fa-chart-line"></i> IELTS READING SCORE</span>
+            <span id="scoreDisplay">0 / 14</span>
+            <button class="reset-quiz" id="resetQuizBtn"><i class="fas fa-sync-alt"></i> Reset</button>
+        </div>
+
+        <!-- QUESTIONS 27–31: MCQ -->
+        <div class="quiz-card">
+            <div class="section-title">📌 Questions 27–31</div>
+            <div class="instruction-text">Choose the correct letter <strong>A, B, C or D</strong>. Write answers in boxes <strong>27–31</strong>.</div>
+            
+            <div class="question-block"><div class="question-text"><strong>27.</strong> What point is the writer making about Robert Cialdini in the first paragraph?</div>
+            <div class="mc-option"><label><input type="radio" name="q27" value="A"> A. He wants to change the way society operates.</label><label><input type="radio" name="q27" value="B"> B. He uses a wide variety of research techniques.</label><label><input type="radio" name="q27" value="C"> C. He refuses to make use of animals in his experiments.</label><label><input type="radio" name="q27" value="D"> D. He has an unconventional approach to this work.</label></div><div id="exp-27" class="explanation-box"></div></div>
+            
+            <div class="question-block"><div class="question-text"><strong>28.</strong> What is the writer doing in the second paragraph?</div>
+            <div class="mc-option"><label><input type="radio" name="q28" value="A"> A. identifying a motivation for the research</label><label><input type="radio" name="q28" value="B"> B. assessing one aspect of Cialdini's character</label><label><input type="radio" name="q28" value="C"> C. questioning Cialdini's scientific research techniques</label><label><input type="radio" name="q28" value="D"> D. applauding researchers who examine their own experience</label></div><div id="exp-28" class="explanation-box"></div></div>
+            
+            <div class="question-block"><div class="question-text"><strong>29.</strong> What are we told about Cialdini's research methodology?</div>
+            <div class="mc-option"><label><input type="radio" name="q29" value="A"> A. it was conducted in a laboratory</label><label><input type="radio" name="q29" value="B"> B. it involved him taking courses of study</label><label><input type="radio" name="q29" value="C"> C. it was focused on one particular product.</label><label><input type="radio" name="q29" value="D"> D. it was based on interviews with sales people</label></div><div id="exp-29" class="explanation-box"></div></div>
+            
+            <div class="question-block"><div class="question-text"><strong>30.</strong> What was Cialdini's research question for the towel experiment?</div>
+            <div class="mc-option"><label><input type="radio" name="q30" value="A"> A. Is it more effective not to use a card?</label><label><input type="radio" name="q30" value="B"> B. Does the message make any difference?</label><label><input type="radio" name="q30" value="C"> C. Why is the threat of pollution so persuasive?</label><label><input type="radio" name="q30" value="D"> D. Can hotels be persuaded to provide more towels?</label></div><div id="exp-30" class="explanation-box"></div></div>
+            
+            <div class="question-block"><div class="question-text"><strong>31.</strong> The results of the towel experiment suggest that guests</div>
+            <div class="mc-option"><label><input type="radio" name="q31" value="A"> A. were disinclined to tell the truth about towel use.</label><label><input type="radio" name="q31" value="B"> B. preferred not to receive a message with their towels.</label><label><input type="radio" name="q31" value="C"> C. were more receptive to messages about other guests.</label><label><input type="radio" name="q31" value="D"> D. responded more positively to an environmental message.</label></div><div id="exp-31" class="explanation-box"></div></div>
+        </div>
+
+        <!-- QUESTIONS 32–36: Summary Completion with dropdowns -->
+        <div class="quiz-card">
+            <div class="section-title">📝 Questions 32–36</div>
+            <div class="instruction-text">Complete the summary using the list of phrases <strong>A–J</strong>.<br>Write the correct letter in boxes <strong>32–36</strong>.</div>
+            
+            <div class="options-panel">
+                <span class="option-badge"><strong>A</strong> rare opportunity</span>
+                <span class="option-badge"><strong>B</strong> previous commitments</span>
+                <span class="option-badge"><strong>C</strong> generous response</span>
+                <span class="option-badge"><strong>D</strong> true qualification</span>
+                <span class="option-badge"><strong>E</strong> similar name</span>
+                <span class="option-badge"><strong>F</strong> ruthless exploitation</span>
+                <span class="option-badge"><strong>G</strong> social obligation</span>
+                <span class="option-badge"><strong>H</strong> relative value</span>
+                <span class="option-badge"><strong>I</strong> bad behavior</span>
+                <span class="option-badge"><strong>J</strong> small favor</span>
+            </div>
+
+            <div class="summary-paragraph">
+                <strong>The six principles of persuasion</strong><br><br>
+                Cialdini's towel experiment demonstrated the principle he named social proof, which can result in competitive materialism. His research using chocolates suggests that people don't always assess the 
+                <span class="blank-with-number"><span class="blank-number">32</span> 
+                <select id="select32" class="blank-select"><option value="">--</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option><option value="I">I</option><option value="J">J</option></select>
+                </span> of transaction. A further principle recommends that advertisers and parents should claim that something is a 
+                <span class="blank-with-number"><span class="blank-number">33</span> 
+                <select id="select33" class="blank-select"><option value="">--</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option><option value="I">I</option><option value="J">J</option></select>
+                </span> in order to be more persuasive. The authority principle is often ignored when some professionals are concerned their actions might be considered 
+                <span class="blank-with-number"><span class="blank-number">34</span> 
+                <select id="select34" class="blank-select"><option value="">--</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option><option value="I">I</option><option value="J">J</option></select>
+                </span>. He similarly suggests that people will give more to charity if they can be reminded of 
+                <span class="blank-with-number"><span class="blank-number">35</span> 
+                <select id="select35" class="blank-select"><option value="">--</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option><option value="I">I</option><option value="J">J</option></select>
+                </span>. Lastly, even something like a 
+                <span class="blank-with-number"><span class="blank-number">36</span> 
+                <select id="select36" class="blank-select"><option value="">--</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option><option value="I">I</option><option value="J">J</option></select>
+                </span> has been shown to result in more surveys being completed.
+            </div>
+            <div id="exp-summary-32_36" class="explanation-box"></div>
+        </div>
+
+        <!-- QUESTIONS 37–40: YES/NO/NOT GIVEN -->
+        <div class="quiz-card">
+            <div class="section-title">🔍 Questions 37–40</div>
+            <div class="instruction-text">
+                Do the following statements agree with the views of the writer?<br>
+                Write <strong>YES</strong> / <strong>NO</strong> / <strong>NOT GIVEN</strong>.
+            </div>
+            <div class="question-block"><div class="question-text"><strong>37.</strong> The writer sees evidence of the reciprocity principle in his own family.</div>
+            <div class="yn-radio-group"><label><input type="radio" name="q37" value="YES"> Yes</label><label><input type="radio" name="q37" value="NO"> No</label><label><input type="radio" name="q37" value="NOT GIVEN"> Not Given</label></div><div id="exp-37" class="explanation-box"></div></div>
+            
+            <div class="question-block"><div class="question-text"><strong>38.</strong> Persuasion may operate in different ways in different countries.</div>
+            <div class="yn-radio-group"><label><input type="radio" name="q38" value="YES"> Yes</label><label><input type="radio" name="q38" value="NO"> No</label><label><input type="radio" name="q38" value="NOT GIVEN"> Not Given</label></div><div id="exp-38" class="explanation-box"></div></div>
+            
+            <div class="question-block"><div class="question-text"><strong>39.</strong> New Zealand diners are likely to leave tips if they are given chocolate.</div>
+            <div class="yn-radio-group"><label><input type="radio" name="q39" value="YES"> Yes</label><label><input type="radio" name="q39" value="NO"> No</label><label><input type="radio" name="q39" value="NOT GIVEN"> Not Given</label></div><div id="exp-39" class="explanation-box"></div></div>
+            
+            <div class="question-block"><div class="question-text"><strong>40.</strong> Older New Zealanders would be more attracted to consistency.</div>
+            <div class="yn-radio-group"><label><input type="radio" name="q40" value="YES"> Yes</label><label><input type="radio" name="q40" value="NO"> No</label><label><input type="radio" name="q40" value="NOT GIVEN"> Not Given</label></div><div id="exp-40" class="explanation-box"></div></div>
+        </div>
+
+        <button id="submitBtn" class="btn-submit">✅ Check Answers & Show Explanations</button>
+    </div>
+</div>
+
+<script>
+    // CORRECT ANSWERS (based on passage)
+    const CORRECT = {
+        q27: "D", q28: "A", q29: "B", q30: "B", q31: "C",
+        q32: "H", q33: "A", q34: "I", q35: "B", q36: "E",
+        q37: "NOT GIVEN", q38: "YES", q39: "NO", q40: "NO"
+    };
+
+    let submitted = false;
+
+    function getSelectValue(id) {
+        const sel = document.getElementById(id);
+        return sel ? sel.value : "";
+    }
+
+    function getRadioValue(name) {
+        const radio = document.querySelector(`input[name="${name}"]:checked`);
+        return radio ? radio.value : "";
+    }
+
+    function collectAnswers() {
+        return {
+            q27: getRadioValue("q27"), q28: getRadioValue("q28"), q29: getRadioValue("q29"),
+            q30: getRadioValue("q30"), q31: getRadioValue("q31"),
+            q32: getSelectValue("select32"), q33: getSelectValue("select33"),
+            q34: getSelectValue("select34"), q35: getSelectValue("select35"), q36: getSelectValue("select36"),
+            q37: getRadioValue("q37"), q38: getRadioValue("q38"), q39: getRadioValue("q39"), q40: getRadioValue("q40")
+        };
+    }
+
+    function getDetailedExplanation(qNum, userAns, correctAns) {
+        const expTexts = {
+            27: "First paragraph: Cialdini's research involves 'unorthodox research' using mundane items (towels, chocolates). This highlights his unconventional approach → D.",
+            28: "Second paragraph explains Cialdini's personal motivation: he was easy prey for salespeople and wanted to understand persuasion. The writer identifies a motivation for the research → A.",
+            29: "Paragraph 2: Cialdini 'enrolling in sales-training programmes' and learned firsthand. Research involved taking courses of study → B.",
+            30: "The experiment's goal: test relative effectiveness of different messages. 'Could hotels best motivate guests to co-operate ... or were other factors more compelling?' → B.",
+            31: "Results: the message about majority of guests led to higher reuse rates. More receptive to messages about other guests → C.",
+            32: "Chocolate experiment: people don't calculate if giving is 'proportionate' → relative value (H).",
+            33: "Scarcity principle: parents say 'very unusual chance so seize it immediately' → rare opportunity (A).",
+            34: "Authority principle: professionals fear displaying credentials is boastful/arrogant → considered 'bad behavior' (I).",
+            35: "Consistency: charity solicitors remind people of earlier undertaking → previous commitments (B).",
+            36: "Likeness principle: similar name (Cynthia vs Cindy) boosted survey returns → similar name (E).",
+            37: "Writer mentions 'evidence in my own workplace' but not family → NOT GIVEN.",
+            38: "Writer explicitly wonders if findings apply in NZ/elsewhere and discusses tipping culture differences → YES.",
+            39: "Writer says cannot imagine NZ staff using chocolate trick; reciprocation would be return visit, not tip → NO.",
+            40: "Writer states parents (older) might be put off by consistency approach, younger respond positively → NO."
+        };
+        let statusIcon = (userAns === correctAns) ? "✅ Correct" : "❌ Incorrect";
+        let userDisplay = (userAns === "" || !userAns) ? "(not answered)" : userAns;
+        return `<strong>${statusIcon}</strong><br>Your answer: ${userDisplay} | Correct: ${correctAns}<br><br>📖 ${expTexts[qNum] || "Based on passage evidence."}`;
+    }
+
+    function evaluateQuiz() {
+        if (submitted) return;
+        const user = collectAnswers();
+        let totalScore = 0;
+
+        // Display summary 32-36 detailed together
+        let summaryHtml = `<strong>📋 Summary answers (32–36)</strong><br>`;
+        for (let i=32; i<=36; i++) {
+            const q = `q${i}`;
+            const correct = CORRECT[q];
+            const userAns = user[q];
+            const ok = (userAns === correct);
+            if (ok) totalScore++;
+            summaryHtml += `<p><strong>${i}.</strong> Your: ${userAns || 'blank'} → ${ok ? '✓ Correct' : '✗ Wrong (correct: '+correct+')'}<br><span style="font-size:0.65rem;">${getBriefExplanation(i)}</span></p>`;
+        }
+        summaryHtml += `<div class="word-detail"><strong>Answer key:</strong> 32=H (relative value), 33=A (rare opportunity), 34=I (bad behavior), 35=B (previous commitments), 36=E (similar name).</div>`;
+        const summaryExpDiv = document.getElementById("exp-summary-32_36");
+        if (summaryExpDiv) {
+            summaryExpDiv.innerHTML = summaryHtml;
+            summaryExpDiv.classList.add("show");
+        }
+
+        // Evaluate MCQs 27-31 and YES/NO 37-40
+        for (let i=27; i<=31; i++) {
+            const q = `q${i}`;
+            const correct = CORRECT[q];
+            const userAns = user[q];
+            if (userAns === correct) totalScore++;
+            const expDiv = document.getElementById(`exp-${i}`);
+            if (expDiv) {
+                expDiv.innerHTML = getDetailedExplanation(i, userAns, correct);
+                expDiv.classList.add("show");
+            }
+        }
+        for (let i=37; i<=40; i++) {
+            const q = `q${i}`;
+            const correct = CORRECT[q];
+            const userAns = user[q];
+            if (userAns === correct) totalScore++;
+            const expDiv = document.getElementById(`exp-${i}`);
+            if (expDiv) {
+                expDiv.innerHTML = getDetailedExplanation(i, userAns, correct);
+                expDiv.classList.add("show");
+            }
+        }
+
+        document.getElementById("scoreDisplay").innerText = `${totalScore} / 14`;
+        
+        // disable all interactive elements except reset
+        document.querySelectorAll('select, input[type="radio"], .btn-submit').forEach(el => {
+            if (el.id !== "resetQuizBtn") el.disabled = true;
+        });
+        submitted = true;
+    }
+
+    function getBriefExplanation(num) {
+        const brief = {
+            32: "People don’t accurately calculate the relative value (H).",
+            33: "Scarcity → claim a rare opportunity (A).",
+            34: "Professionals fear being seen as boastful → bad behavior (I).",
+            35: "Consistency → remind people of previous commitments (B).",
+            36: "Likeness → similar name increases response (E)."
+        };
+        return brief[num] || "";
+    }
+
+    function resetQuiz() {
+        submitted = false;
+        // reset selects 32-36
+        for (let i=32; i<=36; i++) {
+            const sel = document.getElementById(`select${i}`);
+            if (sel) sel.value = "";
+        }
+        // reset radios 27-31 and 37-40
+        for (let i=27; i<=31; i++) {
+            document.querySelectorAll(`input[name="q${i}"]`).forEach(r => r.checked = false);
+            const exp = document.getElementById(`exp-${i}`);
+            if (exp) exp.classList.remove("show");
+        }
+        for (let i=37; i<=40; i++) {
+            document.querySelectorAll(`input[name="q${i}"]`).forEach(r => r.checked = false);
+            const exp = document.getElementById(`exp-${i}`);
+            if (exp) exp.classList.remove("show");
+        }
+        const sumExp = document.getElementById("exp-summary-32_36");
+        if (sumExp) sumExp.classList.remove("show");
+        // enable all interactive
+        document.querySelectorAll('select, input[type="radio"], .btn-submit').forEach(el => {
+            el.disabled = false;
+        });
+        document.getElementById("scoreDisplay").innerText = "0 / 14";
+    }
+
+    document.getElementById("submitBtn")?.addEventListener("click", evaluateQuiz);
+    document.getElementById("resetQuizBtn")?.addEventListener("click", resetQuiz);
+</script>
+</body>
+</html>
